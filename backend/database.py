@@ -3,7 +3,7 @@ from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 # Configuração MySQL via WampServer (root sem senha)
-SQLALCHEMY_DATABASE_URL = "mysql+pymysql://root:@localhost:3306/erp_pessoal"
+SQLALCHEMY_DATABASE_URL = "mysql+pymysql://root:@localhost:3307/erp_pessoal"
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
