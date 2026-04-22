@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symphony - Fluxo de Caixa Pessoal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-infinity logo-icon"></i>
+                <span class="logo-text">Symphony</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    <span>Fluxo de Caixa</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Orçamentos</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="topbar">
+                <div class="page-title">
+                    <h1>Fluxo de Caixa</h1>
+                    <p>Controle real e projetado das suas finanças</p>
+                </div>
+                
+                <div class="actions-header">
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                    <button class="btn btn-secondary" id="btn-importar" onclick="document.getElementById('csvFileInput').click();">
+                        <i class="fa-solid fa-file-import"></i> Importar CSV
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fa-solid fa-plus"></i> Novo Lançamento
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=User+Symphony&background=6366f1&color=fff" alt="User Avatar" class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Cards -->
+            <section class="kpi-cards">
+                <div class="card glass">
+                    <div class="card-icon blue">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Saldo Atual</h3>
+                        <h2 id="saldo-atual">R$ 14.520,00</h2>
+                    </div>
+                </div>
+                <div class="card glass">
+                    <div class="card-icon green">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Entradas (Mês)</h3>
+                        <h2 id="entradas-mes">R$ 18.200,00</h2>
+                    </div>
+                </div>
+                <div class="card glass">
+                    <div class="card-icon red">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Saídas Efetivadas</h3>
+                        <h2 id="saidas-mes">R$ -3.680,00</h2>
+                    </div>
+                </div>
+                <div class="card glass">
+                    <div class="card-icon yellow">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="card-info" title="Projetado D+30">
+                        <h3>Projetado (D+30)</h3>
+                        <h2 id="projetado-30">R$ -4.120,00</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Panel: Chart and Table -->
+            <div class="content-grid">
+                
+                <!-- Chart Area -->
+                <section class="chart-section glass animate-fade-in">
+                    <div class="section-header">
+                        <h2>Evolução de Saldo (30 Dias)</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="balanceChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Lançamentos de Receitas Orçado e Real -->
+                <section class="revenues-variance-section glass animate-fade-in">
+                    <div class="section-header row-between">
+                        <h2>Lançamentos de Receitas Orçado e Real</h2>
+                        <div class="filters">
+                            <select class="select-modern" id="filter-period-receitas">
+                                <option value="this_month">Este Mês</option>
+                                <option value="last_month">Mês Anterior</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Categoria</th>
+                                    <th>Receita Orçada (R$)</th>
+                                    <th>Receita Realizada (R$)</th>
+                                    <th>Desvio</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="revenues-body">
+                                <!-- Preenchido via script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Lançamentos de Despesas Orçado e Real -->
+                <section class="expenses-variance-section glass animate-fade-in" style="margin-top: 24px;">
+                    <div class="section-header row-between">
+                        <h2>Lançamentos de Despesas Orçado e Real</h2>
+                        <div class="filters">
+                            <select class="select-modern" id="filter-period-despesas">
+                                <option value="this_month">Este Mês</option>
+                                <option value="last_month">Mês Anterior</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="modern-table">
+                            <thead>
+                                <tr>
+                                    <th>Categoria</th>
+                                    <th>Despesa Orçada (R$)</th>
+                                    <th>Despesa Realizada (R$)</th>
+                                    <th>Desvio</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenses-body">
+                                <!-- Preenchido via script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
