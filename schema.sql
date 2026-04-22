@@ -33,8 +33,8 @@ CREATE TABLE orcamento (
     FOREIGN KEY (subconta_id) REFERENCES subconta(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Tabela: Transação (Fluxo de Caixa Real e Projetado)
-CREATE TABLE transacao (
+-- Tabela: Fluxo de Caixa (Real e Projetado)
+CREATE TABLE fluxo_caixa (
     id INT AUTO_INCREMENT PRIMARY KEY,
     subconta_id INT NOT NULL,
     tipo_transacao ENUM('ENTRADA', 'SAIDA') NOT NULL,
@@ -53,4 +53,4 @@ CREATE TABLE transacao (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Módulo Contas preparado para futura importação (ver documentação)
--- Fluxo será: Lançamento CSV -> Table transacao. Data_pagamento em null gerará status 'PROJETADA'.
+-- Fluxo será: Lançamento CSV -> Table fluxo_caixa. Data_pagamento em null gerará status 'PROJETADA'.

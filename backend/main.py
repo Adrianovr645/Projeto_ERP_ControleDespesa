@@ -55,9 +55,9 @@ def get_variancia(db: Session = Depends(get_db)):
                              .filter(models.Orcamento.subconta_id == sc.id).scalar() or 0.0
             
             # Pega o realizado (onde data pagamento is not null ou status Efetivada)
-            total_real = db.query(func.sum(models.Transacao.valor))\
-                             .filter(models.Transacao.subconta_id == sc.id, 
-                                     models.Transacao.status == models.StatusTransacao.EFETIVADA).scalar() or 0.0
+            total_real = db.query(func.sum(models.FluxoCaixa.valor))\
+                             .filter(models.FluxoCaixa.subconta_id == sc.id, 
+                                     models.FluxoCaixa.status == models.StatusTransacao.EFETIVADA).scalar() or 0.0
             
             item = {
                 "categoria": sc.nome,
@@ -135,7 +135,7 @@ async def upload_csv_route(file: UploadFile = File(...), db: Session = Depends(g
             # Como vem de uma importação bancária real, declaramos EFETIVADA = Realizado 
             status_t = models.StatusTransacao.EFETIVADA
             
-            nova_transacao = models.Transacao(
+            nova_transacao = models.FluxoCaixa(
                 subconta_id=subconta.id,
                 tipo_transacao=tipo_transacao,
                 data_competencia=dt_comp,

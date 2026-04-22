@@ -38,7 +38,7 @@ class Subconta(Base):
 
     conta = relationship("Conta", back_populates="subcontas")
     orcamentos = relationship("Orcamento", back_populates="subconta")
-    transacoes = relationship("Transacao", back_populates="subconta")
+    transacoes = relationship("FluxoCaixa", back_populates="subconta")
 
 class Orcamento(Base):
     __tablename__ = "orcamento"
@@ -51,8 +51,8 @@ class Orcamento(Base):
 
     subconta = relationship("Subconta", back_populates="orcamentos")
 
-class Transacao(Base):
-    __tablename__ = "transacao"
+class FluxoCaixa(Base):
+    __tablename__ = "fluxo_caixa"
     
     id = Column(Integer, primary_key=True, index=True)
     subconta_id = Column(Integer, ForeignKey("subconta.id", ondelete="RESTRICT"), nullable=False)
